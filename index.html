@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>플랫폼 비용 계산하기</title>
+<style>
+body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      color: #333;
+    }
+    label, select, button {
+      font-size: 16px;
+      margin: 10px 0;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #0077cc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>플랫폼 구독비 계산기</h1>
+
+  <label for="platform">플랫폼 선택:</label><br>
+  <select id="platform" multiple size="5">
+    <option value="netflix">Netflix (₩13,500/월)</option>
+    <option value="youtube">YouTube Premium (₩10,450/월)</option>
+    <option value="spotify">Spotify (₩11,000/월)</option>
+    <option value="watcha">Watcha (₩7,900/월)</option>
+    <option value="tving">TVING (₩9,900/월)</option>
+  </select><br>
+
+  <button onclick="calculate()">결과확인</button>
+
+  <div id="result"></div>
+
+  <script>
+    const prices = {
+      netflix: 13500,
+      youtube: 10450,
+      spotify: 11000,
+      watcha: 7900,
+      tving: 9900
+    };
+
+    function calculate() {
+      const selected = Array.from(document.getElementById('platform').selectedOptions);
+      if (selected.length === 0) {
+        document.getElementById('result').innerHTML = "하나 이상의 플랫폼을 선택해주세요.";
+        return;
+      }
+
+      let monthlyTotal = 0;
+      let details = "";
+
+      selected.forEach(option => {
+        const platform = option.value;
+        const price = prices[platform];
+        monthlyTotal += price;
+        details += `- ${option.text} → ₩${price.toLocaleString()}<br>`;
+      });
+
+      const yearlyTotal = monthlyTotal * 12;
+
+      document.getElementById('result').innerHTML =
+        `<strong>선택한 플랫폼:</strong><br>${details}<br>
+         👉 월 지출 합계: <strong>₩${monthlyTotal.toLocaleString()}</strong><br>
+         👉 연간 지출 합계: <strong>₩${yearlyTotal.toLocaleString()}</strong>`;
+    }
+  </script>
+
+</body>
+</html>
